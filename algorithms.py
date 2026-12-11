@@ -23,14 +23,10 @@ def find_balance_point(weights: list[int]) -> int:
 
 
 def has_schedule_conflict(slots: list[tuple[int, int]]) -> bool:
-    """Return True if any two half-open time slots [start, end) overlap; False otherwise.
-
-    - Each slot is a tuple (start, end) with start < end.
-    - Touching boundaries do NOT overlap: (1, 3) and (3, 5) -> False.
-    - Identical or partially overlapping slots DO overlap: (2, 5) and (4, 7) -> True.
-    - Empty list or a single slot has no conflict (-> False).
-
-    Target Time Complexity: O(n log n)
-    """
-    # TODO (Commit 5): Implement in O(n log n) time without checking all pairs
-    pass
+    ordered = sorted(slots)
+    latest_end = None
+    for start, end in ordered:
+        if latest_end is not None and start < latest_end:
+            return True
+        latest_end = end if latest_end is None else max(latest_end, end)
+    return False
